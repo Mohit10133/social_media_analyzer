@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8 max-w-2xl">
+    <h1 class="text-3xl font-bold mb-6">Edit Your Profile</h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="p-4 mb-4 text-sm rounded-lg {% if category == 'success' %}bg-green-800 text-green-300{% else %}bg-red-800 text-red-300{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="bg-gray-800 p-8 rounded-lg">
+        <form method="POST" action="{{ url_for('main.profile') }}" class="space-y-6">
+            
+            <!-- Common Fields -->
+            <div>
+                <label for="username" class="block mb-2 text-sm font-medium text-gray-300">Username</label>
+                <input type="text" id="username" name="username" value="{{ current_user.username }}" required class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+            </div>
+            <div>
+                <label for="email" class="block mb-2 text-sm font-medium text-gray-300">Email</label>
+                <input type="email" id="email" name="email" value="{{ current_user.email }}" required class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+            </div>
+
+            <!-- Influencer-Specific Fields -->
+            {% if current_user.user_type == 'influencer' %}
+            <div>
+                <label for="niche" class="block mb-2 text-sm font-medium text-gray-300">Your Primary Niche</label>
+                <select id="niche" name="niche" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                    <option {% if current_user.niche == 'Fashion' %}selected{% endif %}>Fashion</option>
+                    <option {% if current_user.niche == 'Technology' %}selected{% endif %}>Technology</option>
+                    <option {% if current_user.niche == 'Gaming' %}selected{% endif %}>Gaming</option>
+                    <option {% if current_user.niche == 'Travel' %}selected{% endif %}>Travel</option>
+                    <option {% if current_user.niche == 'Food' %}selected{% endif %}>Food</option>
+                    <option {% if current_user.niche == 'General' %}selected{% endif %}>General</option>
+                </select>
+            </div>
+            <div class="border-t border-gray-700 pt-6">
+                <h3 class="text-lg font-semibold text-gray-200 mb-4">Follower Counts</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="followers_instagram" class="block mb-2 text-sm font-medium text-gray-300">Instagram</label>
+                        <input type="number" id="followers_instagram" name="followers_instagram" value="{{ current_user.followers_instagram }}" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                    </div>
+                    <div>
+                        <label for="followers_tiktok" class="block mb-2 text-sm font-medium text-gray-300">TikTok</label>
+                        <input type="number" id="followers_tiktok" name="followers_tiktok" value="{{ current_user.followers_tiktok }}" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                    </div>
+                    <div>
+                        <label for="followers_youtube" class="block mb-2 text-sm font-medium text-gray-300">YouTube</label>
+                        <input type="number" id="followers_youtube" name="followers_youtube" value="{{ current_user.followers_youtube }}" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Brand-Specific Fields -->
+            {% if current_user.user_type == 'brand' %}
+            <div>
+                <label for="brand_name" class="block mb-2 text-sm font-medium text-gray-300">Brand Name</label>
+                <input type="text" id="brand_name" name="brand_name" value="{{ current_user.brand_profile.brand_name if current_user.brand_profile else '' }}" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+            </div>
+            <div>
+                <label for="website" class="block mb-2 text-sm font-medium text-gray-300">Website</label>
+                <input type="url" id="website" name="website" value="{{ current_user.brand_profile.website if current_user.brand_profile else '' }}" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5" placeholder="https://yourbrand.com">
+            </div>
+            <div>
+                <label for="description" class="block mb-2 text-sm font-medium text-gray-300">Brand Description</label>
+                <textarea id="description" name="description" rows="4" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">{{ current_user.brand_profile.description if current_user.brand_profile else '' }}</textarea>
+            </div>
+            {% endif %}
+
+            <div class="pt-4">
+                <button type="submit" class="w-full text-white bg-indigo-600 hover:bg-indigo-700 font-medium rounded-lg text-sm px-5 py-3 text-center">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

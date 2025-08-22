@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Suite - Trend Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        #image-preview-container {
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative;
+            background-color: #374151;
+        }
+        #image-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .result-card { border-left-width: 4px; }
+        .risk-low { border-color: #4ade80; }
+        .risk-moderate { border-color: #facc15; }
+        .risk-high { border-color: #f87171; }
+        .tab-btn.active {
+            background-color: white;
+            color: #111827;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <header class="bg-gray-800 shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="{{ url_for('main.landing_page') }}" class="text-2xl font-bold">Trend<span class="text-indigo-400">Analyzer</span></a>
+            <a href="{{ url_for('auth.logout') }}" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <h1 class="text-3xl font-bold mb-6">AI Content Suite</h1>
+
+        <!-- Tab Navigation -->
+        <div class="mb-8 flex justify-center p-1 bg-gray-800 rounded-full w-full max-w-sm mx-auto">
+            <button id="image-tab-btn" class="tab-btn active w-1/2 py-2 px-4 rounded-full text-center font-semibold transition-colors">Image Studio</button>
+            <button id="text-tab-btn" class="tab-btn w-1/2 py-2 px-4 rounded-full text-center font-semibold transition-colors">Text Analyzer</button>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Input Section -->
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <!-- Image Analysis Section -->
+                <div id="image-analyzer-section">
+                    <h2 class="text-2xl font-bold mb-4">1. Upload Your Image</h2>
+                    <div id="image-preview-container" class="rounded-lg mb-4 flex items-center justify-center">
+                        <img id="image-preview" src="" alt="Image Preview" class="hidden">
+                        <span id="upload-placeholder" class="text-gray-400">Your image will appear here</span>
+                    </div>
+                    <input type="file" id="image-upload" accept="image/*" class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700">
+
+                    <h2 class="text-2xl font-bold mb-4 mt-8">2. Set Your Creative Style</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="caption-style" class="block mb-2 text-sm font-medium text-gray-300">Caption Style</label>
+                            <select id="caption-style" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                                <option>Storytelling</option>
+                                <option>Witty / Humorous</option>
+                                <option>Inspirational</option>
+                                <option>Question-based</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="hashtag-count" class="block mb-2 text-sm font-medium text-gray-300">Number of Hashtags</label>
+                            <input type="number" id="hashtag-count" value="10" min="5" max="20" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Analysis Section -->
+                <div id="text-analyzer-section" class="hidden">
+                    <h2 class="text-2xl font-bold mb-4">Analyze Text</h2>
+                    <p class="text-gray-400 mb-4">Paste your draft caption to analyze its tone and brand safety risk.</p>
+                    <textarea id="content-input" class="w-full bg-gray-700 rounded-lg p-3 text-base" rows="10" placeholder="Enter your post text here..."></textarea>
+                </div>
+                
+                <button id="analyze-btn" class="mt-8 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg">
+                    Analyze
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="bg-gray-800 p-6 rounded-lg">
+                <h2 class="text-2xl font-bold mb-4">Analysis Results</h2>
+                <div id="results-container" class="space-y-4">
+                    <div id="results-placeholder" class="text-center text-gray-500 py-16">
+                        <p>Your analysis will appear here.</p>
+                    </div>
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/analyzer.js') }}"></script>
+</body>
+</html>

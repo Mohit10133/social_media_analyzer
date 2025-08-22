@@ -1,0 +1,11 @@
+Flask
+Flask-SQLAlchemy
+Flask-Bcrypt
+Flask-Login
+PyMySQL
+google-generativeai
+transformers
+torch
+scikit-learn
+accelerate
+sentencepiece

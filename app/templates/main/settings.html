@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8 max-w-2xl">
+    <h1 class="text-3xl font-bold mb-6">Account Settings</h1>
+
+    <div class="bg-gray-800 p-8 rounded-lg space-y-8">
+        <!-- Change Password Section -->
+        <div>
+            <h2 class="text-xl font-bold text-white mb-4">Change Password</h2>
+            <form method="POST" action="#" class="space-y-4">
+                <div>
+                    <label for="current_password" class="block mb-2 text-sm font-medium text-gray-300">Current Password</label>
+                    <input type="password" id="current_password" name="current_password" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                </div>
+                <div>
+                    <label for="new_password" class="block mb-2 text-sm font-medium text-gray-300">New Password</label>
+                    <input type="password" id="new_password" name="new_password" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                </div>
+                <div>
+                    <label for="confirm_password" class="block mb-2 text-sm font-medium text-gray-300">Confirm New Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                </div>
+                <button type="submit" class="text-white bg-indigo-600 hover:bg-indigo-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Update Password</button>
+            </form>
+        </div>
+
+        <!-- Notification Settings Section -->
+        <div class="border-t border-gray-700 pt-8">
+            <h2 class="text-xl font-bold text-white mb-4">Notification Preferences</h2>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300">Email me for new campaign opportunities</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" value="" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-300">Email me for new collaboration requests</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" value="" class="sr-only peer" checked>
+                        <div class="w-11 h-6 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

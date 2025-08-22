@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Strategic Dashboard - Trend Analyzer{% endblock %}
+
+{% block styles %}
+    <style>
+        .chart-container { min-height: 400px; display: flex; flex-direction: column; }
+        .country { fill: #374151; stroke: #1f2937; transition: fill 0.2s; }
+        .country:hover { fill: #a78bfa; }
+        .interpretation-box { background-color: #1f2937; border-left: 3px solid #818cf8; padding: 0.75rem; margin-top: 1rem; font-size: 0.875rem; color: #d1d5db; }
+    </style>
+{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8">
+    <h1 class="text-3xl font-bold mb-6">Your Strategic Dashboard</h1>
+
+    <!-- AI Recommendations -->
+    <div class="bg-gray-800 p-6 rounded-lg mb-8 border-l-4 border-indigo-500">
+        <h2 class="text-xl font-bold mb-3">Your Top Recommended Actions</h2>
+        <ul id="recommendations-list" class="list-disc list-inside space-y-2 text-gray-300"></ul>
+    </div>
+
+    <!-- NEW: Trend Forecast Section -->
+    <div class="bg-gray-800 p-6 rounded-lg mb-8">
+        <h2 class="text-2xl font-bold mb-4">🔮 Trend Forecast</h2>
+        <p class="text-gray-400 mb-6">Our AI has identified these emerging trends with high growth potential. Get ahead of the curve!</p>
+        <div id="forecast-container" class="space-y-4">
+            <!-- Forecast data will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap gap-4 items-center" id="filters">
+        <input type="search" id="search-bar" placeholder="Search for a hashtag or topic..." class="bg-gray-700 border-gray-600 rounded-lg p-2.5 flex-grow">
+        <button id="search-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">Analyze</button>
+        <select id="category-filter" class="bg-gray-700 border-gray-600 rounded-lg p-2.5">
+            <option value="all">All Categories</option>
+            <option value="Technology">Technology</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Gaming">Gaming</option>
+            <option value="Travel">Travel</option>
+            <option value="Food">Food</option>
+        </select>
+        <select id="platform-filter" class="bg-gray-700 border-gray-600 rounded-lg p-2.5">
+            <option value="all">All Platforms</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Twitter">Twitter</option>
+        </select>
+        <select id="daterange-filter" class="bg-gray-700 border-gray-600 rounded-lg p-2.5">
+            <option value="30">Last 30 Days</option>
+            <option value="7">Last 7 Days</option>
+            <option value="1">Last 24 Hours</option>
+        </select>
+    </div>
+
+    <!-- KPI Cards -->
+    <div id="kpi-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"></div>
+    <div id="loading-overlay" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50"><div class="animate-spin rounded-full h-16 w-16 border-4 border-gray-600 border-t-indigo-500"></div></div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <div class="bg-gray-800 p-6 rounded-lg chart-container">
+            <h3 class="font-semibold mb-2 text-lg">Is This Trend Growing or Fading?</h3>
+            <canvas id="velocityChart"></canvas>
+            <div id="velocity-interpretation" class="interpretation-box"></div>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg chart-container">
+            <h3 class="font-semibold mb-2 text-lg">Where is This Trend Popular?</h3>
+            <svg id="geoHeatmap" class="w-full h-full flex-grow"></svg>
+            <div id="geo-interpretation" class="interpretation-box"></div>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg chart-container">
+            <h3 class="font-semibold mb-2 text-lg">Your Best Bets For Going Viral</h3>
+            <canvas id="opportunityChart"></canvas>
+            <div id="opportunity-interpretation" class="interpretation-box"></div>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg chart-container">
+            <h3 class="font-semibold mb-2 text-lg">What Content Format Works Best?</h3>
+            <canvas id="formatChart"></canvas>
+            <div id="format-interpretation" class="interpretation-box"></div>
+        </div>
+    </div>
+    
+    <!-- Data Table -->
+    <div class="bg-gray-800 rounded-lg overflow-hidden">
+        <table class="w-full text-sm text-left text-gray-300"><thead class="text-xs text-gray-400 uppercase bg-gray-700"></thead><tbody id="data-table-body"></tbody></table>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+    <script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

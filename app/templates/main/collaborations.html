@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Influencer Collaborations - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8">
+    <h1 class="text-3xl font-bold mb-6">Influencer Collaborations</h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="p-4 mb-4 text-sm rounded-lg 
+                    {% if category == 'success' %}bg-green-800 text-green-300
+                    {% elif category == 'info' %}bg-blue-800 text-blue-300
+                    {% else %}bg-red-800 text-red-300{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Recommended Collaborators Section -->
+    <div class="bg-gray-800 p-6 rounded-lg mb-8 border-l-4 border-indigo-500">
+        <h2 class="text-xl font-bold mb-3">People You Should Collaborate With</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {% for influencer, score in recommended_collaborators %}
+            <div class="bg-gray-700 p-4 rounded-lg text-center">
+                <h4 class="font-bold text-indigo-300">{{ influencer.username }}</h4>
+                <p class="text-sm text-gray-400">{{ influencer.niche }} | {{ influencer.followers|int }} followers</p>
+                <p class="text-sm font-bold mt-2">Match Score: <span class="text-green-400">{{ score }}%</span></p>
+            </div>
+            {% else %}
+            <p class="text-gray-400">No specific recommendations right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Collaboration Management Dashboard -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        <!-- Incoming Requests -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-xl font-bold mb-4">Incoming Requests</h2>
+            <div class="space-y-3">
+                {% if incoming_requests %}
+                    {% for req in incoming_requests %}
+                    <div class="bg-gray-700 p-3 rounded-lg flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-300">Request from <span class="font-bold text-white">{{ req.requester.username }}</span></p>
+                            {% if req.message %}<p class="text-xs italic text-gray-400 mt-1">"{{ req.message }}"</p>{% endif %}
+                        </div>
+                        <div class="flex space-x-2 flex-shrink-0">
+                            <form action="{{ url_for('main.handle_collaboration_request', collab_id=req.id, action='accept') }}" method="POST">
+                                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-1 px-2 rounded">Accept</button>
+                            </form>
+                            <form action="{{ url_for('main.handle_collaboration_request', collab_id=req.id, action='decline') }}" method="POST">
+                                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-1 px-2 rounded">Decline</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-500 text-sm">No new incoming requests.</p>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Outgoing Requests -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-xl font-bold mb-4">Outgoing Requests</h2>
+            <div class="space-y-3">
+                {% if outgoing_requests %}
+                    {% for req in outgoing_requests %}
+                    <div class="bg-gray-700 p-3 rounded-lg">
+                        <p class="text-gray-300">Request to <span class="font-bold text-white">{{ req.recipient.username }}</span> (<span class="italic text-yellow-400">Pending</span>)</p>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-500 text-sm">You have no pending outgoing requests.</p>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Active Collaborations -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-xl font-bold mb-4">Active Collaborations</h2>
+             <div class="space-y-3">
+                {% if accepted_collabs %}
+                    {% for collab in accepted_collabs %}
+                    <div class="bg-gray-700 p-3 rounded-lg">
+                        {% if collab.requester_id == current_user.id %}
+                            <p class="text-gray-300">You and <span class="font-bold text-green-400">{{ collab.recipient.username }}</span></p>
+                        {% else %}
+                            <p class="text-gray-300">You and <span class="font-bold text-green-400">{{ collab.requester.username }}</span></p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-500 text-sm">No active collaborations yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Find Other Influencers Section -->
+    <div>
+        <h2 class="text-2xl font-bold mb-4">Find Other Influencers</h2>
+        <div class="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap gap-4 items-center">
+            <input type="search" id="search-input" placeholder="Search by username..." class="bg-gray-700 rounded-lg p-2.5 flex-grow">
+            <!-- NEW: Added Search Button -->
+            <button id="search-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">Search</button>
+            <select id="niche-filter" class="bg-gray-700 rounded-lg p-2.5">
+                <option value="all">All Niches</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Technology">Technology</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Travel">Travel</option>
+                <option value="Food">Food</option>
+            </select>
+            <select id="followers-filter" class="bg-gray-700 rounded-lg p-2.5">
+                <option value="all">All Follower Counts</option>
+                <option value="0-10000">0 - 10k</option>
+                <option value="10000-100000">10k - 100k</option>
+                <option value="100000-10000000">100k+</option>
+            </select>
+        </div>
+        <div id="influencer-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% for influencer, score in influencers_with_scores %}
+            <div class="bg-gray-800 p-6 rounded-lg text-center influencer-card" data-niche="{{ influencer.niche }}" data-followers="{{ influencer.followers }}" data-username="{{ influencer.username.lower() }}">
+                <h3 class="text-lg font-bold text-indigo-400">{{ influencer.username }}</h3>
+                <p class="text-sm text-gray-400">Niche: {{ influencer.niche }}</p>
+                <p class="text-sm text-gray-400 mb-2">Followers: {{ influencer.followers|int }}</p>
+                <p class="text-sm font-bold mb-4">Match Score: <span class="text-green-400">{{ score }}%</span></p>
+                
+                {% if influencer.id in sent_request_ids %}
+                    <button disabled class="w-full bg-gray-600 text-white font-bold py-2 px-4 rounded-lg text-sm">Request Sent</button>
+                {% elif influencer.id in received_request_ids %}
+                    <button disabled class="w-full bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg text-sm">Request Received</button>
+                {% else %}
+                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg text-sm collab-btn" data-recipient-id="{{ influencer.id }}" data-recipient-name="{{ influencer.username }}">Collaborate</button>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+
+<!-- Modal for Personalized Message -->
+<div id="collab-modal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center z-50">
+    <div class="bg-gray-800 p-8 rounded-lg w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-4">Send Collaboration Request</h2>
+        <p id="modal-recipient-text" class="text-gray-400 mb-4"></p>
+        <form id="collab-form" method="POST">
+            <textarea name="message" class="w-full bg-gray-700 rounded-lg p-3" rows="4" placeholder="Write a short, personal message... (Optional)"></textarea>
+            <div class="mt-6 flex justify-end space-x-4">
+                <button type="button" id="cancel-btn" class="px-4 py-2 text-sm font-medium text-gray-300 bg-gray-600 hover:bg-gray-700 rounded-lg">Cancel</button>
+                <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Send Request</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/collaborations.js') }}"></script>
+{% endblock %}

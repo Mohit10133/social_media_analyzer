@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Brand Connections - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8">
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="p-4 mb-4 text-sm rounded-lg {% if category == 'success' %}bg-green-800 text-green-300{% else %}bg-red-800 text-red-300{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if current_user.user_type == 'brand' %}
+    <!-- =================== BRAND VIEW =================== -->
+    <h1 class="text-3xl font-bold mb-6">Your Campaign Dashboard</h1>
+    
+    <div class="bg-gray-800 p-6 rounded-lg mb-8">
+        <h2 class="text-2xl font-bold mb-4">Post a New Campaign Opportunity</h2>
+        <form action="{{ url_for('main.brands') }}" method="POST" class="space-y-4">
+            <div>
+                <label for="title" class="block mb-2 text-sm font-medium text-gray-300">Campaign Title</label>
+                <input type="text" id="title" name="title" required class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5" placeholder="e.g., Summer Skincare Line Launch">
+            </div>
+            <div>
+                <label for="description" class="block mb-2 text-sm font-medium text-gray-300">Description</label>
+                <textarea id="description" name="description" rows="4" required class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5" placeholder="Describe the campaign, goals, and what you're looking for..."></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="niche" class="block mb-2 text-sm font-medium text-gray-300">Target Niche</label>
+                    <select id="niche" name="niche" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                        <option>Fashion</option><option>Technology</option><option>Gaming</option><option>Travel</option><option>Food</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="compensation_type" class="block mb-2 text-sm font-medium text-gray-300">Compensation Type</label>
+                    <select id="compensation_type" name="compensation_type" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5">
+                        <option>Paid</option><option>Gifted</option><option>Commission</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="budget" class="block mb-2 text-sm font-medium text-gray-300">Budget (e.g., $500 - $1000)</label>
+                    <input type="text" id="budget" name="budget" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5" placeholder="$500 - $1000">
+                </div>
+                <div>
+                    <label for="deliverables" class="block mb-2 text-sm font-medium text-gray-300">Required Deliverables</label>
+                    <input type="text" id="deliverables" name="deliverables" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg block w-full p-2.5" placeholder="e.g., 1 Reel, 3 Stories">
+                </div>
+            </div>
+            <button type="submit" class="text-white bg-indigo-600 hover:bg-indigo-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Post Campaign</button>
+        </form>
+    </div>
+
+    <h2 class="text-2xl font-bold mb-4">Your Active Campaigns</h2>
+    <div class="space-y-4">
+        {% if my_ads %}
+            {% for ad in my_ads %}
+            <div class="bg-gray-800 p-4 rounded-lg flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-bold text-indigo-400">{{ ad.title }}</h3>
+                    <p class="text-sm text-gray-400">Status: <span class="font-semibold {% if ad.status == 'Active' %}text-green-400{% else %}text-yellow-400{% endif %}">{{ ad.status }}</span> | Applicants: {{ ad.applications|length }}</p>
+                </div>
+                <a href="{{ url_for('main.manage_campaign', ad_id=ad.id) }}" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg">Manage</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-gray-400">You have not posted any campaigns yet.</p>
+        {% endif %}
+    </div>
+
+    {% else %}
+    <!-- =================== INFLUENCER VIEW =================== -->
+    <h1 class="text-3xl font-bold mb-6">Campaign Opportunities</h1>
+    <div class="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap gap-4 items-center">
+        <input type="search" id="search-input" placeholder="Search by keyword..." class="bg-gray-700 border-gray-600 rounded-lg p-2.5 flex-grow">
+        <select id="niche-filter" class="bg-gray-700 border-gray-600 rounded-lg p-2.5">
+            <option value="all">All Niches</option><option>Fashion</option><option>Technology</option><option>Gaming</option><option>Travel</option><option>Food</option>
+        </select>
+        <select id="compensation-filter" class="bg-gray-700 border-gray-600 rounded-lg p-2.5">
+            <option value="all">All Compensation</option><option>Paid</option><option>Gifted</option><option>Commission</option>
+        </select>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% if all_ads %}
+            {% for ad in all_ads %}
+            <div class="bg-gray-800 p-6 rounded-lg flex flex-col campaign-card" 
+                 data-niche="{{ ad.niche }}" 
+                 data-compensation="{{ ad.compensation_type }}"
+                 data-title="{{ ad.title }}"
+                 data-description="{{ ad.description }}">
+                <h3 class="text-xl font-bold mb-2 text-indigo-400">{{ ad.title }}</h3>
+                <div class="flex-grow">
+                    <p class="text-gray-400 text-sm mb-4">{{ ad.description[:120] }}...</p>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                    <div>
+                        <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-300 bg-indigo-900">{{ ad.niche }}</span>
+                        <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-green-300 bg-green-900 ml-2">{{ ad.compensation_type }}</span>
+                    </div>
+                    <a href="{{ url_for('main.advertisement_detail', ad_id=ad.id) }}" class="text-sm font-medium text-white hover:underline">View Details &rarr;</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-gray-400">No campaigns are available at the moment. Check back soon!</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/brands.js') }}"></script>
+{% endblock %}

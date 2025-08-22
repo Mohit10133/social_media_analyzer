@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Campaign: {{ ad.title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <header class="bg-gray-800 shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="{{ url_for('main.landing_page') }}" class="text-2xl font-bold">Trend<span class="text-indigo-400">Analyzer</span></a>
+            <a href="{{ url_for('auth.logout') }}" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg">Logout</a>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <a href="{{ url_for('main.brands') }}" class="text-indigo-400 hover:underline mb-6 inline-block">&larr; Back to Campaign Dashboard</a>
+
+        <div class="bg-gray-800 p-6 rounded-lg mb-8">
+            <h1 class="text-3xl font-bold">{{ ad.title }}</h1>
+            <p class="text-gray-400">Manage applicants for this campaign.</p>
+        </div>
+
+        <!-- Applicant Table -->
+        <div class="bg-gray-800 rounded-lg overflow-hidden">
+            <h2 class="text-2xl font-bold p-6">Applicants ({{ ad.applications|length }})</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-gray-300">
+                    <thead class="text-xs text-gray-400 uppercase bg-gray-700">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Influencer</th>
+                            <th scope="col" class="px-6 py-3">Niche</th>
+                            <th scope="col" class="px-6 py-3">Followers (Insta/TikTok/YT)</th>
+                            <th scope="col" class="px-6 py-3">Status</th>
+                            <th scope="col" class="px-6 py-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if ad.applications %}
+                            {% for app in ad.applications %}
+                            <tr class="bg-gray-800 border-b border-gray-700 hover:bg-gray-700">
+                                <th scope="row" class="px-6 py-4 font-medium text-white whitespace-nowrap">{{ app.influencer.username }}</th>
+                                <td class="px-6 py-4">{{ app.influencer.niche }}</td>
+                                <td class="px-6 py-4">
+                                    {{ app.influencer.followers_instagram }}/{{ app.influencer.followers_tiktok }}/{{ app.influencer.followers_youtube }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full 
+                                    {% if app.status == 'Submitted' %}bg-blue-900 text-blue-300
+                                    {% elif app.status == 'Shortlisted' %}bg-yellow-900 text-yellow-300
+                                    {% elif app.status == 'Hired' %}bg-green-900 text-green-300
+                                    {% elif app.status == 'Rejected' %}bg-red-900 text-red-300
+                                    {% endif %}">{{ app.status }}</span>
+                                </td>
+                                <td class="px-6 py-4 flex space-x-2">
+                                    <form action="{{ url_for('main.handle_application', app_id=app.id, action='Shortlisted') }}" method="POST">
+                                        <button type="submit" class="text-yellow-300 hover:underline text-xs">Shortlist</button>
+                                    </form>
+                                    <form action="{{ url_for('main.handle_application', app_id=app.id, action='Hired') }}" method="POST">
+                                        <button type="submit" class="text-green-300 hover:underline text-xs">Hire</button>
+                                    </form>
+                                    <form action="{{ url_for('main.handle_application', app_id=app.id, action='Rejected') }}" method="POST">
+                                        <button type="submit" class="text-red-300 hover:underline text-xs">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center py-8 text-gray-400">No applicants yet for this campaign.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

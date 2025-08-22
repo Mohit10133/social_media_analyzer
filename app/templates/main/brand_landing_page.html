@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Brand Command Center - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8">
+    <h1 class="text-3xl font-bold mb-2">Brand Command Center</h1>
+    <p class="text-gray-400 mb-8">Your strategic overview for influencer marketing.</p>
+
+    <!-- At-a-Glance Campaign Summary -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h3 class="text-gray-400 text-sm font-medium">Active Campaigns</h3>
+            <p class="text-3xl font-bold">{{ active_campaigns }}</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h3 class="text-gray-400 text-sm font-medium">Total Applicants</h3>
+            <p class="text-3xl font-bold">{{ total_applicants }}</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h3 class="text-gray-400 text-sm font-medium">Top Industry Trend</h3>
+            <p class="text-2xl font-bold text-indigo-400 mt-1">{{ top_trend or 'N/A' }}</p>
+        </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Campaign Management -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-2xl font-bold mb-4">Campaign Management</h2>
+            <p class="text-gray-400 mb-6">Create new campaigns to attract talent or manage the applicants for your active campaigns.</p>
+            <div class="flex space-x-4">
+                <a href="{{ url_for('main.brands') }}" class="flex-1 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg">Manage Campaigns</a>
+            </div>
+        </div>
+
+        <!-- Influencer Discovery -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-2xl font-bold mb-4">Influencer Discovery</h2>
+            <p class="text-gray-400 mb-6">Proactively search for the perfect talent. Filter our network of influencers by niche, follower count, and more.</p>
+            <a href="{{ url_for('main.discover') }}" class="block text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg">Find Influencers</a>
+        </div>
+        
+        <!-- Market Intelligence -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-2xl font-bold mb-4">Market Intelligence</h2>
+            <p class="text-gray-400 mb-6">Dive deep into market data. Analyze trends, track consumer sentiment, and research competitor strategies in your industry.</p>
+            <a href="{{ url_for('main.dashboard') }}" class="block text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg">Analyze Market Trends</a>
+        </div>
+
+        <!-- Campaign Copy Analyzer -->
+        <div class="bg-gray-800 p-6 rounded-lg">
+            <h2 class="text-2xl font-bold mb-4">Campaign Copy Analyzer</h2>
+            <p class="text-gray-400 mb-6">Ensure your campaign briefs are effective. Use our AI to check your text for tone and brand safety before you post.</p>
+            <a href="{{ url_for('main.analyzer') }}" class="block text-center bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg">Analyze Campaign Copy</a>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        function toggleMenu() {
+            document.getElementById('userMenu').classList.toggle('hidden');
+        }
+    </script>
+{% endblock %}

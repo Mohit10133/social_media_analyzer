@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ ad.title }} - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-8">
+    
+    <!-- Back Link -->
+    <a href="{{ url_for('main.brands') }}" class="text-indigo-400 hover:underline mb-6 inline-block">&larr; Back to All Campaigns</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="p-4 mb-4 text-sm rounded-lg 
+                    {% if category == 'success' %}bg-green-800 text-green-300
+                    {% elif category == 'info' %}bg-blue-800 text-blue-300
+                    {% else %}bg-red-800 text-red-300{% endif %}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="bg-gray-800 p-8 rounded-lg">
+        <!-- Header Section -->
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h1 class="text-3xl font-bold text-white">{{ ad.title }}</h1>
+                <p class="text-gray-400">Posted by: <span class="font-semibold">{{ ad.brand.username }}</span> on {{ ad.date_posted.strftime('%B %d, %Y') }}</p>
+            </div>
+            <div>
+                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-300 bg-indigo-900">{{ ad.niche }}</span>
+                <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-green-300 bg-green-900 ml-2">{{ ad.compensation_type }}</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="border-t border-gray-700 pt-6">
+            <h2 class="text-xl font-bold mb-2">Campaign Description</h2>
+            <p class="text-gray-300 whitespace-pre-wrap mb-6">{{ ad.description }}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-semibold text-gray-400 text-sm uppercase">Budget</h3>
+                    <p class="text-lg font-bold text-white">{{ ad.budget }}</p>
+                </div>
+                <div class="bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-semibold text-gray-400 text-sm uppercase">Required Deliverables</h3>
+                    <p class="text-lg font-bold text-white">{{ ad.deliverables }}</p>
+                </div>
+            </div>
+
+            <!-- Action Button for Influencers -->
+            {% if current_user.user_type == 'influencer' %}
+            <div class="mt-8">
+                {% if has_applied %}
+                    <button disabled class="w-full md:w-auto text-white bg-gray-600 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                        ✔️ Application Submitted
+                    </button>
+                {% else %}
+                    <form action="{{ url_for('main.apply_for_ad', ad_id=ad.id) }}" method="POST" class="inline">
+                        <button type="submit" class="w-full md:w-auto text-white bg-indigo-600 hover:bg-indigo-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                            Express Interest & Apply
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}

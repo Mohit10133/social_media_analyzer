@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Trend Analyzer{% endblock %}
+
+{% block content %}
+<main class="container mx-auto px-6 py-12">
+    <!-- Welcome Header -->
+    <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold">Welcome!</h1>
+        <p class="text-gray-400 mt-2 text-lg">Choose a feature to get started.</p>
+    </div>
+    
+    <!-- Feature Sections -->
+    <div class="space-y-16">
+        <!-- Feature 1: Dashboard -->
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://placehold.co/600x400/1F2937/7C3AED?text=Dashboard+Analytics" alt="Dashboard Analytics Chart" class="rounded-lg shadow-2xl w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1F2937/FFFFFF?text=Image+Not+Found';">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-4 text-indigo-400">Trend Dashboard</h2>
+                <p class="text-gray-300 mb-6 leading-relaxed">Dive deep into the data that matters. Our interactive dashboard lets you visualize trending hashtags, analyze audience sentiment, and get AI-powered recommendations to shape your next successful campaign.</p>
+                <a href="{{ url_for('main.dashboard') }}" class="inline-block bg-indigo-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-indigo-700">
+                    Launch Dashboard
+                </a>
+            </div>
+        </section>
+
+        <!-- Feature 2: Brand Connections -->
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 md:order-last">
+                <img src="https://placehold.co/600x400/111827/7C3AED?text=Brand+Partnerships" alt="Brand partnership" class="rounded-lg shadow-2xl w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/111827/FFFFFF?text=Image+Not+Found';">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-4 text-indigo-400">Brand Connections</h2>
+                <p class="text-gray-300 mb-6 leading-relaxed">Find your next partnership. Browse a curated marketplace of brands actively seeking influencers for campaigns and track the status of your applications.</p>
+                <a href="{{ url_for('main.brands') }}" class="inline-block bg-indigo-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-indigo-700">
+                    Explore Brands
+                </a>
+            </div>
+        </section>
+
+        <!-- Feature 3: Influencer Collaboration -->
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <img src="https://placehold.co/600x400/1F2937/7C3AED?text=Influencer+Network" alt="Influencer network" class="rounded-lg shadow-2xl w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/1F2937/FFFFFF?text=Image+Not+Found';">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-4 text-indigo-400">Influencer Collaborations</h2>
+                <p class="text-gray-300 mb-6 leading-relaxed">Team up with fellow creators to amplify your reach. Search for other influencers, send collaboration requests, and manage your joint projects.</p>
+                <a href="{{ url_for('main.collaborations') }}" class="inline-block bg-indigo-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-indigo-700">
+                    Find Collaborators
+                </a>
+            </div>
+        </section>
+
+        <!-- Feature 4: AI Content Suite -->
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 md:order-last">
+                <img src="https://placehold.co/600x400/111827/7C3AED?text=AI+Content+Magic" alt="AI creativity" class="rounded-lg shadow-2xl w-full" onerror="this.onerror=null;this.src='https://placehold.co/600x400/111827/FFFFFF?text=Image+Not+Found';">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-4 text-indigo-400">AI Content Suite</h2>
+                <p class="text-gray-300 mb-6 leading-relaxed">Overcome creative block. Analyze your content for tone and brand safety, or upload an image to generate engaging captions and hashtags instantly.</p>
+                <a href="{{ url_for('main.analyzer') }}" class="inline-block bg-indigo-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-indigo-700">
+                    Launch AI Suite
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+    <!-- Specific scripts for this page can go here if needed -->
+{% endblock %}
